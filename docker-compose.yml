@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  accessview:
+    build: .
+    container_name: accessview
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=false
+      - LOG_LEVEL=INFO
+      - TTS_PROVIDER=gtts
+      - ENABLE_GPU=true
+    volumes:
+      - ./logs:/app/logs
+      - /dev/video0:/dev/video0  # Webcam access (Linux)
+    restart: unless-stopped
+    networks:
+      - accessview-network
+
+networks:
+  accessview-network:
+    driver: bridge
